@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicCare — Your Health, Our Priority</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f8ff;
+      color: #222;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #002b5c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 80px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      margin: 0 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00b4d8;
+    }
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      color: #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0; 
+      background-image: url('PICTURES/bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.06);
+      filter: blur(4px) brightness(0.6); 
+      -webkit-filter: blur(6px) brightness(0.6);
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(2,20,35,0.35); 
+      z-index: 2;
+    }
+
+    .hero .content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 40px 20px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      line-height: 1.05;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 26px;
+      color: #e6f0f8;
+    }
+
+    .hero button {
+      background: #00b4d8;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 28px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 768px) {
+      .hero::before { filter: blur(4px) brightness(0.6); transform: scale(1.08); }
+      .hero h2 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+    }
+    .about {
+      padding: 100px 80px;
+      background: white;
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #002b5c;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .doctors {
+      padding: 100px 80px;
+      background: #e9f3ff;
+      text-align: center;
+    }
+
+    .doctors h2 {
+      color: #002b5c;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .doctor-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .doctor {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 250px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .doctor:hover {
+      transform: translateY(-5px);
+    }
+
+    .doctor img {
+      width: 100%;
+      border-radius: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .doctor h3 {
+      margin: 15px 0 5px;
+      color: #002b5c;
+    }
+
+    .doctor p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+    footer {
+      background: #002b5c;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    footer p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      color: #002b5c;
+      margin-bottom: 20px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal button {
+      width: 100%;
+      background: #00b4d8;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .toggle {
+      margin-top: 10px;
+      color: #002b5c;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 15px 30px; }
+      .about, .doctors { padding: 60px 30px; }
+      .hero h2 { font-size: 2rem; }
+    }
+    .modal input:focus {
+      border-color: #00b4d8;
+      box-shadow: 0 0 5px rgba(0,180,216,0.3);
+      outline: none;
+    }
+    .form-error-message {
+      font-size: 0.9rem;
+      color: #e11d48;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+      min-height: 1.2em;
+    }
+    #password-validation {
+      display: none;
+      text-align: left;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #f5f8ff;
+      border-radius: 5px;
+      border: 1px solid #e0e0e0;
+    }
+
+    #password-validation ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    #password-validation li {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 3px 0 3px 25px;
+      position: relative;
+      transition: color 0.3s;
+    }
+    #password-validation li {
+      color: #e11d48;
+    }
+
+    #password-validation li::before {
+      content: "✖"; 
+      position: absolute;
+      left: 5px;
+      top: 3px;
+      font-weight: 700;
+    }
+    #password-validation li.valid {
+      color: #166534;
+    }
+
+    #password-validation li.valid::before {
+      content: "✔";
+      color: #166534;
+    }
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px; 
+    }
+    
+    .password-wrapper i {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #aaa;
+      margin-top: 3px;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ClinicCare</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#about">About</a>
+      <a href="#" id="bookBtn">Book Appointment</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="content">
+      <h2>Welcome to ClinicCare</h2>
+      <p>Your trusted partner in health and wellness — book your appointment today.</p>
+      <button id="bookNow">Book Appointment</button>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>ClinicCare is a modern digital platform that connects patients with healthcare providers for hassle-free consultation and appointment booking. Our mission is to make healthcare more accessible and efficient for everyone.</p>
+  </section>
+
+  <section class="doctors" id="doctors">
+    <h2>Our Doctors</h2>
+    <div class="doctor-cards">
+      <div class="doctor">
+        <img src="PICTURES/doc2.jpg" alt="Doctor">
+        <h3>Dr. Sophia Espiritu</h3>
+        <p>General Physician</p>
+      </div>
+      <div class="doctor">
+        <img src="PICTURES/doc1.jpg" alt="Doctor">
+        <h3>Dr. Nathaniel Sison</h3>
+        <p>Cardiologist</p>
+      </div>
+      <div class="doctor">
+        <img src="PICTURES/doc3.jpg" alt="Doctor">
+        <h3>Dr. Ricky Biason</h3>
+        <p>Pediatrician</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h3>ClinicCare</h3>
+    <p>© 2025 ClinicCare | All Rights Reserved</p>
+    <p>Email: info@cliniccare.com | Contact: +63 919 7571 653</p>
+  </footer>
+
+  <div class="modal" id="authModal">
+
+    <form class="modal-content" id="loginForm">
+      <h2>Login</h2>
+      <input type="text" name="username" placeholder="Username" required>
+      
+      <div class="password-wrapper">
+        <input type="password" id="loginPassword" name="password" placeholder="Password" required>
+        <i class="fa-solid fa-eye" id="toggleLoginPassword"></i>
+      </div>
+      
+      <button type="submit" class="Login">Login</button>
+      <div class="toggle" id="toRegister">Don’t have an account? Register</div>
+    </form>
+
+    <form class="modal-content" id="registerForm" style="display:none;">
+      <h2>Register</h2>
+      
+      <div class="form-error-message" id="register-error"></div>
+
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      
+      <div class="password-wrapper">
+        <input type="password" id="regPassword" name="password" placeholder="Password" required>
+        <i class="fa-solid fa-eye" id="toggleRegPassword"></i>
+      </div>
+      
+      <div class="password-wrapper">
+        <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Confirm Password" required>
+        <i class="fa-solid fa-eye" id="toggleConfirmPassword"></i>
+      </div>
+
+      <div id="password-validation">
+        <ul>
+          <li id="pass-length">At least 8 characters</li>
+          <li id="pass-capital">At least 1 uppercase letter</li>
+          <li id="pass-number">At least 1 number</li>
+          <li id="pass-special">At least 1 special character (!@#...)</li>
+        </ul>
+      </div>
+
+      <button type="submit" class="Register">Register</button>
+      <div class="toggle" id="toLogin">Already have an account? Login</div>
+    </form>
+
+  </div>
+  <script>
+    const modal = document.getElementById('authModal');
+    const bookBtn = document.getElementById('bookBtn');
+    const bookNow = document.getElementById('bookNow');
+    const toRegister = document.getElementById('toRegister');
+    const toLogin = document.getElementById('toLogin');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    const authModal = modal; 
+
+    bookBtn.onclick = bookNow.onclick = () => authModal.style.display = 'flex';
+    authModal.onclick = (e) => { 
+        if(e.target === authModal) authModal.style.display = 'none'; 
+    };
+
+    toRegister.onclick = () => {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+    };
+    toLogin.onclick = () => {
+        registerForm.style.display = 'none';
+        loginForm.style.display = 'block';
+    };
+    loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(loginForm);
+
+        try {
+            const response = await fetch('login.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            
+            alert(result.message);
+
+            if (result.success) {
+                authModal.style.display = 'none';
+
+                if (result.role === "admin") {
+                    window.location.href = "ADMIN/admin.php";
+                } else if (result.role === "doctor") {
+                    window.location.href = "DOCTOR/doctor.php";
+                } else if (result.role === "patient") {
+                    window.location.href = "PATIENT/patient.php"; 
+                }
+            }
+        } catch (error) {
+            console.error('Login Error:', error);
+            alert('An error occurred during login. Please try again.');
+        }
+    });
+    const regPasswordInput = document.getElementById('regPassword');
+    const regConfirmPasswordInput = document.getElementById('regConfirmPassword');
+    const validationBox = document.getElementById('password-validation');
+    const passLength = document.getElementById('pass-length');
+    const passCapital = document.getElementById('pass-capital');
+    const passNumber = document.getElementById('pass-number');
+    const passSpecial = document.getElementById('pass-special');
+    const registerErrorDiv = document.getElementById('register-error');
+
+    function validatePassword(password) {
+        const hasLength = password.length >= 8;
+        const hasCapital = /[A-Z]/.test(password);
+        const hasNumber = /\d/.test(password);
+        const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+        passLength.classList.toggle('valid', hasLength);
+        passCapital.classList.toggle('valid', hasCapital);
+        passNumber.classList.toggle('valid', hasNumber);
+        passSpecial.classList.toggle('valid', hasSpecial);
+        return hasLength && hasCapital && hasNumber && hasSpecial;
+    }
+    regPasswordInput.addEventListener('focus', () => {
+        validationBox.style.display = 'block';
+    });
+    
+    regPasswordInput.addEventListener('blur', () => {
+    });
+
+    regPasswordInput.addEventListener('input', () => {
+        validatePassword(regPasswordInput.value);
+    });
+    registerForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        registerErrorDiv.textContent = '';
+        
+        const formData = new FormData(registerForm);
+        const password = formData.get('password');
+        const confirmPassword = formData.get('confirm_password');
+        if (password !== confirmPassword) {
+            registerErrorDiv.textContent = 'Passwords do not match. Please try again.';
+            return;
+        }
+        const isValid = validatePassword(password);
+        if (!isValid) {
+            registerErrorDiv.textContent = 'Password does not meet all requirements.';
+            validationBox.style.display = 'block'; 
+            return; 
+        }
+        try {
+            const response = await fetch('register.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                registerForm.style.display = 'none';
+                loginForm.style.display = 'block';
+                registerForm.reset();
+                validationBox.style.display = 'none';
+            } else {
+                registerErrorDiv.textContent = result.message;
+            }
+
+        } catch (error) {
+            console.error('Registration Error:', error);
+            registerErrorDiv.textContent = 'An error occurred during registration. Please try again.';
+        }
+    });
+    function createPasswordToggle(iconEl, inputEl) {
+      iconEl.addEventListener('click', () => {
+        if (inputEl.type === 'password') {
+          inputEl.type = 'text';
+          iconEl.classList.remove('fa-eye');
+          iconEl.classList.add('fa-eye-slash');
+        } else {
+          inputEl.type = 'password';
+          iconEl.classList.remove('fa-eye-slash');
+          iconEl.classList.add('fa-eye');
+        }
+      });
+    }
+    const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+    const loginPassword = document.getElementById('loginPassword');
+    
+    const toggleRegPassword = document.getElementById('toggleRegPassword');
+    
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    createPasswordToggle(toggleLoginPassword, loginPassword);
+    createPasswordToggle(toggleRegPassword, regPasswordInput);
+    createPasswordToggle(toggleConfirmPassword, regConfirmPasswordInput);
+
+  </script>
+</body>
+</html>
